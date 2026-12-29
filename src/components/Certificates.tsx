@@ -103,7 +103,14 @@ function CertificateModal({ cert, onClose }: { cert: Certificate; onClose: () =>
           ← BACK TO BOOKSHELF
         </button>
         <div className="cert-dialog-img">
-          <img src={cert.image} alt={`${cert.title} certificate from ${cert.issuer}`} />
+          <img
+            src={cert.image}
+            alt={`${cert.title} certificate from ${cert.issuer}`}
+            width={1123}
+            height={794}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className="cert-dialog-meta">
           <span className="mono sec-index">CERTIFICATE — {cert.issuer.toUpperCase()}</span>

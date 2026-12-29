@@ -1,6 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import SwingingLanyardBadge from "@/components/originkit/ui/swinging-lanyard-badge";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import RealDeveloperOverlay from "./RealDeveloperOverlay";
+
+/* The badge runs a physics canvas. It lives in its own chunk so the first
+   paint does not carry it; a plain portrait shows until it is ready. */
+const SwingingLanyardBadge = lazy(
+  () => import("@/components/originkit/ui/swinging-lanyard-badge")
+);
 
 const TEASER_KEY = "crimson:realOneTeaserDismissed";
 
@@ -163,6 +168,18 @@ export default function About() {
             role="img"
             aria-label="A swinging lanyard badge that holds the developer portrait: a classical stone statue deep in thought, typing on a glowing laptop with the word DEVELOPER behind it"
           >
+            <Suspense
+              fallback={
+                <img
+                  className="dev-badge-fallback"
+                  src="/images/developer-statue.webp"
+                  alt=""
+                  width={600}
+                  height={750}
+                  decoding="async"
+                />
+              }
+            >
             <SwingingLanyardBadge
               background="transparent"
               strapColor="#5B2331"
@@ -193,6 +210,7 @@ export default function About() {
               }}
               style={{ width: "100%", height: "100%", minWidth: 0, minHeight: 0, touchAction: "pan-y" }}
             />
+            </Suspense>
           </figure>
 
           <p className="statue-cap mono">

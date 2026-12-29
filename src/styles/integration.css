@@ -9,7 +9,8 @@
   position: fixed; right: clamp(.2rem, 1vw, .8rem); bottom: 0; z-index: 40;
   width: clamp(118px, 12.5vw, 180px); aspect-ratio: 4 / 3;
   pointer-events: auto;
-  mix-blend-mode: screen;
+  /* The robot canvas is painted in the page colour, so no blend mode is
+     needed. Blending a fixed layer over scrolling content is expensive. */
   animation: companionIn .9s var(--ease) both;
 }
 .companion > div { border-radius: 0; background: transparent !important; }
@@ -92,6 +93,12 @@ body:has(.realdev-overlay) .companion { opacity: 0; visibility: hidden; pointer-
   animation: statueIn 1.05s var(--ease) both;
 }
 .dev-badge-frame canvas { display: block; }
+/* Plain portrait shown until the badge chunk is ready. */
+.dev-badge-fallback {
+  display: block; width: 100%; height: auto; max-height: 100%;
+  object-fit: contain; object-position: center top;
+  animation: statueIn 1.05s var(--ease) both;
+}
 
 /* The teaser sits under the statue, never on it. */
 .dev-teaser {

@@ -65,8 +65,8 @@ picture { display: block; }
   .about-facts { gap: 1rem; margin-top: 1.3rem; }
   .dev-teaser {
     position: static; width: 100%; margin-top: .55rem; padding: .85rem 2.1rem .9rem 1rem;
-    animation: teaserIn .7s var(--ease) both;
   }
+  .dev-teaser.is-visible { animation: none; }
 
   /* Skills: swipeable deck instead of one tall stack */
   .skills-grid {

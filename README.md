@@ -80,44 +80,6 @@ Defined once at the top of `src/styles/portfolio.css`.
 Short aliases (`--bg`, `--card`, `--ink`, `--muted`, `--line`, `--crimson`)
 point at the same values, so old rules and new rules share one palette.
 
-## Performance
-
-Measured with `npm run build` (gzip in brackets):
-
-| Chunk | Size |
-| --- | --- |
-| Main (`index`) | 314.9 kB (98.1 kB) |
-| Clay robot | 34.3 kB (14.1 kB) |
-| Venom button | 28.0 kB (12.4 kB) |
-| Certificate bookshelf | 21.7 kB (8.4 kB) |
-| QR scanner | 19.1 kB (8.2 kB) |
-| Lanyard badge | 17.3 kB (7.3 kB) |
-| `/the-real-developer` page | 6.1 kB (2.3 kB) |
-
-How the site stays light:
-
-- **Heavy parts load in their own chunks.** The WebGL clay robot, the goo
-  button, the lanyard badge, the bookshelf and the QR scanner are separate
-  files. The robot and the button load while the intro is on screen.
-- **Phones never download the goo button.** It only loads on devices with a
-  hovering pointer; touch devices use the plain red pill.
-- **Each canvas is capped and pauses.** Device pixel ratio is capped at 2, the
-  robot and the badge stop their animation loops when they leave the viewport
-  or the tab is hidden, and the shaders stop when the WebGL context is lost.
-- **Offscreen sections are not painted.** Certificates, services, experience and
-  contact use `content-visibility: auto` with size hints, so the first paint and
-  the scroll work stay small.
-- **One animation frame per input.** The project card tilt and the scroll spy
-  batch their writes into a single `requestAnimationFrame`, and the card
-  measures its box once on pointer enter instead of on every move.
-- **Images** are AVIF with WebP and JPEG fallbacks, with fixed width, height,
-  `loading="lazy"` and `decoding="async"`.
-- **No idle work.** Hidden overlays keep their animations off until they open,
-  and the robot companion renders without a blend mode, so scrolling does not
-  recomposite a blended fixed layer.
-- **Caching.** `vercel.json` sets one-year immutable caching for hashed
-  `/assets/*`, 30 days for images, and `must-revalidate` for `index.html`.
-
 ## Project structure
 
 ```

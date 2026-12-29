@@ -76,29 +76,6 @@
   100% { opacity: 0; }
 }
 
-/* ---------- Render cost: offscreen sections skip painting ----------
-   The browser lays these blocks out but does not paint them until they
-   come near the viewport. The sizes are hints so the scrollbar stays stable. */
-/* Heights are hints for the first layout; `auto` remembers the real size
-   after the block has been painted once. */
-#certificates { content-visibility: auto; contain-intrinsic-size: auto 1220px; }
-#services { content-visibility: auto; contain-intrinsic-size: auto 2040px; }
-#experience { content-visibility: auto; contain-intrinsic-size: auto 1040px; }
-#contact { content-visibility: auto; contain-intrinsic-size: auto 1040px; }
-.honest-peek { content-visibility: auto; contain-intrinsic-size: auto 200px; }
-@media (min-width: 720px) {
-  #certificates { contain-intrinsic-size: auto 1300px; }
-  #services { contain-intrinsic-size: auto 2100px; }
-  #experience { contain-intrinsic-size: auto 1150px; }
-  #contact { contain-intrinsic-size: auto 1150px; }
-}
-@media (min-width: 1020px) {
-  #certificates { contain-intrinsic-size: auto 1370px; }
-  #services { contain-intrinsic-size: auto 2190px; }
-  #experience { contain-intrinsic-size: auto 1190px; }
-  #contact { contain-intrinsic-size: auto 1190px; }
-}
-
 /* ---------- Skeleton loaders ---------- */
 .skeleton {
   position: relative;
@@ -142,6 +119,5 @@
 .error-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .6rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  .skeleton::after { animation: none; }
   .enter-fx { display: none; }
 }

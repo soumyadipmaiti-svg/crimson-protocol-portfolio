@@ -1,9 +1,5 @@
-import { lazy, Suspense } from "react";
+import ClayRobot from "@/components/originkit/ui/clay-robot";
 import { CONTACT } from "../data/portfolio";
-
-/* The clay robot is a WebGL scene. It loads in its own chunk, while the
-   intro is still on screen, so the first paint stays light. */
-const ClayRobot = lazy(() => import("@/components/originkit/ui/clay-robot"));
 
 /** Editorial hero with the Originkit Clay Robot as the interactive companion. */
 export default function Hero() {
@@ -47,7 +43,6 @@ export default function Hero() {
           {/* Clay Robot: interactive hero companion. It follows the cursor over the whole page and walks. */}
           <figure className="hero-robot reveal">
             <div className="robot-frame">
-              <Suspense fallback={null}>
               <ClayRobot
                 animate
                 delay={0.25}
@@ -63,7 +58,6 @@ export default function Hero() {
                 advanced={{ eyeGlow: 0.75, sunAngle: 90, sunElevation: 24, sunStrength: 1, skyStrength: 0.8, shadowSoftness: 8, occlusion: 1, gradientCurve: 1.4, cameraDistance: 30 }}
                 style={{ width: "100%", height: "100%" }}
               />
-              </Suspense>
               <span className="corner c1" aria-hidden="true"></span>
               <span className="corner c2" aria-hidden="true"></span>
               <span className="corner c3" aria-hidden="true"></span>

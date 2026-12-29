@@ -5,29 +5,23 @@ export default function Projects() {
   const cardRef = useRef<HTMLElement>(null);
   const shotRef = useRef<HTMLImageElement>(null);
   const frameRef = useRef(0);
-  const rectRef = useRef<DOMRect | null>(null);
   const pointRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
 
-  /* One write per frame, and the box is measured once on enter instead of
-     on every pointer event. */
+  /* One write per frame; the card box is measured when the frame runs so the
+     tilt stays accurate even if the page scrolled under the pointer. */
   const apply = () => {
     frameRef.current = 0;
     const card = cardRef.current;
-    const b = rectRef.current;
-    if (!card || !b) return;
+    if (!card) return;
+    const b = card.getBoundingClientRect();
     const x = (pointRef.current.x - b.left) / b.width - 0.5;
     const y = (pointRef.current.y - b.top) / b.height - 0.5;
     card.style.transform = `perspective(1100px) rotateX(${(-y * 2.4).toFixed(2)}deg) rotateY(${(x * 2.4).toFixed(2)}deg)`;
     if (shotRef.current) {
       shotRef.current.style.transform = `scale(1.05) translate(${(-x * 10).toFixed(1)}px, ${(-y * 8).toFixed(1)}px)`;
     }
-  };
-
-  const onEnter = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "mouse") return;
-    rectRef.current = cardRef.current?.getBoundingClientRect() ?? null;
   };
 
   const onMove = (e: React.PointerEvent<HTMLElement>) => {
@@ -41,7 +35,6 @@ export default function Projects() {
   const onLeave = () => {
     cancelAnimationFrame(frameRef.current);
     frameRef.current = 0;
-    rectRef.current = null;
     if (cardRef.current) cardRef.current.style.transform = "";
     if (shotRef.current) shotRef.current.style.transform = "";
   };
@@ -57,7 +50,6 @@ export default function Projects() {
         className="project reveal"
         id="project-vayuvarta"
         ref={cardRef}
-        onPointerEnter={onEnter}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
       >

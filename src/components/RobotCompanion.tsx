@@ -1,6 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from "react";
-
-const ClayRobot = lazy(() => import("@/components/originkit/ui/clay-robot"));
+import { useEffect, useState } from "react";
+import ClayRobot from "@/components/originkit/ui/clay-robot";
 
 /**
  * Page-wide clay robot companion.
@@ -34,7 +33,6 @@ export default function RobotCompanion() {
 
   return (
     <div className="companion">
-      <Suspense fallback={null}>
       <ClayRobot
         animate={false}
         colors={{ clay: "#E52432", visor: "#111315", eyes: "#F4F4F4" }}
@@ -59,7 +57,6 @@ export default function RobotCompanion() {
         }}
         style={{ width: "100%", height: "100%" }}
       />
-      </Suspense>
     </div>
   );
 }

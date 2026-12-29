@@ -1,11 +1,6 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import SwingingLanyardBadge from "@/components/originkit/ui/swinging-lanyard-badge";
 import RealDeveloperOverlay from "./RealDeveloperOverlay";
-
-/* The badge runs a physics canvas. It lives in its own chunk so the first
-   paint does not carry it; a plain portrait shows until it is ready. */
-const SwingingLanyardBadge = lazy(
-  () => import("@/components/originkit/ui/swinging-lanyard-badge")
-);
 
 const TEASER_KEY = "crimson:realOneTeaserDismissed";
 
@@ -17,7 +12,13 @@ const TEASER_KEY = "crimson:realOneTeaserDismissed";
  */
 export default function About() {
   const [teaserVisible, setTeaserVisible] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
+  const [dismissed, setDismissed] = useState(() => {
+    try {
+      return localStorage.getItem(TEASER_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
   const [overlayOpen, setOverlayOpen] = useState(false);
   const [badgeSize, setBadgeSize] = useState(300);
   const [badgeLift, setBadgeLift] = useState(0);
@@ -168,18 +169,6 @@ export default function About() {
             role="img"
             aria-label="A swinging lanyard badge that holds the developer portrait: a classical stone statue deep in thought, typing on a glowing laptop with the word DEVELOPER behind it"
           >
-            <Suspense
-              fallback={
-                <img
-                  className="dev-badge-fallback"
-                  src="/images/developer-statue.webp"
-                  alt=""
-                  width={600}
-                  height={750}
-                  decoding="async"
-                />
-              }
-            >
             <SwingingLanyardBadge
               background="transparent"
               strapColor="#5B2331"
@@ -210,15 +199,15 @@ export default function About() {
               }}
               style={{ width: "100%", height: "100%", minWidth: 0, minHeight: 0, touchAction: "pan-y" }}
             />
-            </Suspense>
           </figure>
 
           <p className="statue-cap mono">
             FIG. 02 — THE DEVELOPER. A THINKER AT A LAPTOP, CURIOSITY SWITCHED ON. DRAG THE BADGE.
           </p>
 
-          {teaserVisible && !dismissed && (
-            <div className="dev-teaser" role="group" aria-label="The real developer invitation">
+          {/* Kept in layout while hidden so the card fades in without moving the page. */}
+          {!dismissed && (
+            <div className={`dev-teaser${teaserVisible ? " is-visible" : ""}`} role="group" aria-label="The real developer invitation">
               <button
                 className="dev-teaser-open"
                 type="button"

@@ -1,9 +1,7 @@
-import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import WhatsAppQR from "./WhatsAppQR";
 import { CONTACT } from "../data/portfolio";
-
-/* The QR component is only needed once a visitor opens the scanner. */
-const WhatsAppQR = lazy(() => import("./WhatsAppQR"));
 
 /**
  * Hidden WhatsApp line.
@@ -114,9 +112,7 @@ export default function ConnectInvite() {
 
               <div className="connect-dialog-grid">
                 <div className="connect-qr">
-                  <Suspense fallback={<div className="skeleton qr-skeleton" aria-hidden="true" />}>
-                    <WhatsAppQR />
-                  </Suspense>
+                  <WhatsAppQR />
                 </div>
                 <div className="connect-dialog-side">
                   <p className="wa-warning mono" role="note">

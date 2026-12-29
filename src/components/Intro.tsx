@@ -1,11 +1,6 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { VenomButton } from "./VenomButton";
 import EnterTransition from "./EnterTransition";
-
-/* The goo button is heavy (WebGL + verlet strands). It loads only on devices
-   with a hovering pointer, so phones never download it. */
-const VenomButton = lazy(() =>
-  import("./VenomButton").then((m) => ({ default: m.VenomButton }))
-);
 
 type IntroProps = {
   onEnter: (origin: { x: number; y: number }) => void;
@@ -87,14 +82,6 @@ export default function Intro({ onEnter, entering }: IntroProps) {
               <span className="venom-spark" aria-hidden="true"></span>
             </button>
           ) : (
-            <Suspense
-              fallback={
-                <button className="venom-btn" type="button" onClick={enter}>
-                  ENTER MY WORLD
-                  <span className="venom-spark" aria-hidden="true"></span>
-                </button>
-              }
-            >
             <VenomButton
               label="ENTER MY WORLD"
               size={64}
@@ -115,7 +102,6 @@ export default function Intro({ onEnter, entering }: IntroProps) {
               }}
               onClick={enter}
             />
-            </Suspense>
           )}
         </div>
 

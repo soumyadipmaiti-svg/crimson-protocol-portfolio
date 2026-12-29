@@ -1,8 +1,6 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import BookshelfCoverFlip from "@/components/originkit/ui/bookshelf-cover-flip";
 import { CERTIFICATES, type Certificate } from "../data/portfolio";
-
-/* The bookshelf is the heaviest interactive component; load it on its own. */
-const BookshelfCoverFlip = lazy(() => import("@/components/originkit/ui/bookshelf-cover-flip"));
 
 const SHELF_ADVANCED = {
   openMs: 460,
@@ -103,14 +101,7 @@ function CertificateModal({ cert, onClose }: { cert: Certificate; onClose: () =>
           ← BACK TO BOOKSHELF
         </button>
         <div className="cert-dialog-img">
-          <img
-            src={cert.image}
-            alt={`${cert.title} certificate from ${cert.issuer}`}
-            width={1123}
-            height={794}
-            loading="lazy"
-            decoding="async"
-          />
+          <img src={cert.image} alt={`${cert.title} certificate from ${cert.issuer}`} />
         </div>
         <div className="cert-dialog-meta">
           <span className="mono sec-index">CERTIFICATE — {cert.issuer.toUpperCase()}</span>
@@ -233,7 +224,6 @@ export default function Certificates() {
           role="group"
           aria-label="Interactive certificate bookshelf. Click a book to open its certificate."
         >
-          <Suspense fallback={<div className="skeleton shelf-skeleton" aria-hidden="true" />}>
           <BookshelfCoverFlip
             books={books}
             background="#111315"
@@ -255,7 +245,6 @@ export default function Certificates() {
             advanced={SHELF_ADVANCED}
             style={{ width: "100%", height: "100%", minWidth: 0, minHeight: 0 }}
           />
-          </Suspense>
         </div>
         <p className="shelf-hint mono">HOVER TO FLIP · CLICK A BOOK TO OPEN ITS CERTIFICATE</p>
       </div>

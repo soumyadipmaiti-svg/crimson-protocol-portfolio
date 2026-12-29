@@ -1,8 +1,7 @@
-import { lazy, Suspense, useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
+import WhatsAppQR from "./WhatsAppQR";
 import { CONTACT } from "../data/portfolio";
-
-const WhatsAppQR = lazy(() => import("./WhatsAppQR"));
 
 type Props = { onClose: () => void };
 
@@ -158,9 +157,7 @@ export default function RealDeveloperOverlay({ onClose }: Props) {
               <h4 id="realdev-contact-title">LET'S CONNECT.</h4>
               <div className="realdev-contact-grid">
                 <div className="connect-qr">
-                  <Suspense fallback={<div className="skeleton qr-skeleton" aria-hidden="true" />}>
-                    <WhatsAppQR />
-                  </Suspense>
+                  <WhatsAppQR />
                   <p className="mono realdev-qr-note">SCAN WITH YOUR PHONE CAMERA</p>
                 </div>
                 <div className="realdev-contact-side">

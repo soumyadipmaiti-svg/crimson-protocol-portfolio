@@ -271,8 +271,8 @@ body.entered .site { opacity: 1; visibility: visible; }
   position: relative;
   display: flex; align-items: center; gap: clamp(.3rem, 1.4vw, 1rem);
   padding: .45rem .5rem .45rem .95rem;
-  background: rgba(17, 19, 21, .86);
-  -webkit-backdrop-filter: blur(12px) saturate(120%); backdrop-filter: blur(12px) saturate(120%);
+  background: rgba(17, 19, 21, .82);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
   border: 1px solid var(--line); border-radius: 999px;
   transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
@@ -365,7 +365,7 @@ body.entered .site { opacity: 1; visibility: visible; }
 /* Scroll reveal: small lift and fade, turned off for reduced motion */
 .reveal {
   opacity: 0; transform: translateY(24px);
-  transition: opacity .6s ease, transform .6s var(--ease);
+  transition: opacity .8s ease, transform .8s var(--ease);
 }
 .reveal.in { opacity: 1; transform: none; }
 

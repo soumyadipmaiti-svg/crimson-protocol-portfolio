@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Every page is public and indexable. The hidden page is reached from the
+# About teaser; it is a real page, so it is listed in the sitemap rather than
+# disallowed (a Disallow rule would hide its metadata too).
+Sitemap: https://soumyadipmaiti.vercel.app/sitemap.xml

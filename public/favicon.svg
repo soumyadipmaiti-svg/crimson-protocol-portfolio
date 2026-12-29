@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>CRIMSON PROTOCOL</title>
+  <style>
+    /* Dark browser tabs get a carbon plate; light tabs get a light plate,
+       so the racing red mark stays visible in both. */
+    .plate { fill: #111315; }
+    .mark { fill: #E52432; }
+    @media (prefers-color-scheme: light) {
+      .plate { fill: #F1F0EC; }
+      .mark { fill: #E52432; }
+    }
+  </style>
+  <rect class="plate" width="32" height="32" rx="7" />
+  <path class="mark" d="M9 22.6 16 7l7 15.6-7-4.4z" />
+</svg>

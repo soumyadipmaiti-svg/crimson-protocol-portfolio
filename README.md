@@ -166,6 +166,8 @@ rate limiter, database migrations, backup job or load balancer.
 
 ## Deployment notes
 
+Live site: https://soumyadipmaiti.vercel.app.
+
 `vercel.json` sets the SPA rewrite plus security and cache headers. To deploy,
 build the project and serve `dist/` as static files with a rewrite of all paths
 to `index.html`.
